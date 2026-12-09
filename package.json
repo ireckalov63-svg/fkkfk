@@ -1,0 +1,13 @@
+{
+  "name": "clear-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Прозрачный ИИ-чат для Windows с загрузкой файлов и записью аудио по согласию",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^37.2.0"
+  }
+}
