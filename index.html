@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src blob:; connect-src 'none';"
+    >
+    <title>Clear Chat</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">✳</span> clear<span>chat</span></div>
+        <button id="new-chat" class="new-chat">＋ <span>Новый чат</span></button>
+        <div class="sidebar-label">ВАШИ ДАННЫЕ</div>
+        <div class="privacy-note">
+          <span class="privacy-icon">◈</span>
+          <div><strong>Без скрытой записи</strong><small>Микрофон включается только с подтверждением</small></div>
+        </div>
+        <div class="sidebar-spacer"></div>
+        <button id="settings-open" class="settings-button">
+          <span class="avatar">Я</span>
+          <span class="settings-copy"><strong>Настройки ИИ</strong><small id="model-label">Подключение не настроено</small></span>
+          <span class="settings-gear">⚙</span>
+        </button>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div><span class="online-dot"></span><span id="top-status">ИИ-ассистент</span></div>
+          <span class="topbar-tag">ЛИЧНОЕ ПРОСТРАНСТВО</span>
+        </header>
+
+        <section id="conversation" class="conversation" aria-live="polite">
+          <div id="welcome" class="welcome">
+            <div class="welcome-icon">✳</div>
+            <div class="eyebrow">ВАШ ИИ-АССИСТЕНТ</div>
+            <h1>Чем могу помочь?</h1>
+            <p>Задавайте вопросы, разбирайте код или добавляйте изображения и текстовые файлы.</p>
+            <div class="suggestions">
+              <button class="suggestion" data-prompt="Помоги разобраться в сложной теме простыми словами."><span>✦</span> Объяснить сложную тему</button>
+              <button class="suggestion" data-prompt="Помоги найти и исправить ошибку в коде."><span>⌘</span> Помочь с кодом</button>
+              <button class="suggestion" data-prompt="Составь краткое резюме приложенного материала."><span>▤</span> Кратко пересказать файл</button>
+              <button class="suggestion" data-prompt="Предложи идеи и помоги выбрать лучшую."><span>◇</span> Придумать идеи</button>
+            </div>
+          </div>
+          <div id="messages" class="messages"></div>
+          <div id="typing" class="typing hidden"><span></span><span></span><span></span><small>Думаю…</small></div>
+        </section>
+
+        <footer class="composer-wrap">
+          <div id="attachment-list" class="attachment-list hidden"></div>
+          <form id="composer" class="composer">
+            <input id="file-input" type="file" multiple accept="image/*,.txt,.md,.json,.csv,.js,.ts,.tsx,.py,.html,.css,.xml,.yaml,.yml,.log,.sql,.sh,.ps1" hidden>
+            <button type="button" id="attach-button" class="icon-button" aria-label="Прикрепить изображение или файл" title="Прикрепить файл">＋</button>
+            <textarea id="prompt" rows="1" placeholder="Напишите сообщение…" aria-label="Сообщение"></textarea>
+            <button type="submit" id="send-button" class="send-button" aria-label="Отправить">↑</button>
+          </form>
+          <div class="composer-hint">ИИ может ошибаться — проверяйте важную информацию</div>
+        </footer>
+      </main>
+    </div>
+
+    <section class="recorder" aria-label="Запись аудио">
+      <div class="recorder-copy">
+        <span class="mic-icon">●</span>
+        <div><strong>Запись аудио</strong><small>Только микрофон · согласие участников обязательно</small></div>
+      </div>
+      <label class="consent"><input id="consent-check" type="checkbox"><span>Я уведомил участников и получил их согласие</span></label>
+      <span id="recording-status" class="recording-status hidden"><i></i><span id="recording-time">00:00</span></span>
+      <button id="record-button" class="record-button">Начать запись</button>
+    </section>
+
+    <dialog id="settings-dialog">
+      <form id="settings-form" method="dialog">
+        <div class="dialog-header">
+          <div><div class="eyebrow">ПОДКЛЮЧЕНИЕ</div><h2>Настройки ИИ</h2></div>
+          <button type="button" id="settings-close" class="close-button" aria-label="Закрыть">×</button>
+        </div>
+        <p>Для ответов нужен API-ключ OpenAI. Он шифруется системным хранилищем Windows. Текст беседы и вложения отправляются в OpenAI для обработки.</p>
+        <label class="field-label" for="api-key">API-ключ</label>
+        <input id="api-key" class="text-field" type="password" placeholder="Вставьте ключ или оставьте пустым" autocomplete="off">
+        <label class="field-label" for="model">Модель</label>
+        <input id="model" class="text-field" type="text" value="gpt-4.1-mini" spellcheck="false">
+        <div id="settings-error" class="error-message hidden"></div>
+        <div class="dialog-actions">
+          <button type="button" id="record-open" class="secondary-button">Запись аудио</button>
+          <button type="submit" class="primary-button">Сохранить</button>
+        </div>
+        <div class="key-footnote">Использование API может быть платным. Ключ хранится только на этом устройстве.</div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+    <script src="renderer.js"></script>
+  </body>
+</html>
